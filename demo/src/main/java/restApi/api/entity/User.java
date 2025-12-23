@@ -23,7 +23,7 @@ public class User {
 
         private String role;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private Set<Ticket> tickets = new HashSet<>();
 
     @ManyToMany
@@ -33,5 +33,12 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "movie_id")
     )
     private Set<Movie> movies = new HashSet<>();
+
+    public User(Long id, String email, String password, String role) {
+        this.id = id;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+    }
 }
 

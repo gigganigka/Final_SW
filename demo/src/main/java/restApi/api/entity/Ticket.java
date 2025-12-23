@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 public class Ticket {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private int seatNumber;
 
@@ -26,4 +26,10 @@ public class Ticket {
     @ManyToOne
     @JoinColumn(name = "movie_id")
     private Movie movie;
+
+    public Ticket(Long id, int seatNumber, int price) {
+        this.id = id;
+        this.seatNumber = seatNumber;
+        this.price = price;
+    }
 }
