@@ -1,6 +1,7 @@
 package restApi.api.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -28,9 +29,11 @@ public class Movie {
     private String description;
 
     @ManyToMany(mappedBy = "movies")
+    @JsonIgnore
     private Set<User> users = new HashSet<>();
 
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
+    @JsonIgnore
     private Set<Ticket> tickets = new HashSet<>();
 
     public Movie(Long id, String title, String genre, int duration, int rating, String description) {

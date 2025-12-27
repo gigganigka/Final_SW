@@ -1,5 +1,6 @@
 package restApi.api.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,23 +12,28 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(name = "t_ticket")
 public class Ticket {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private int seatNumber;
+    @Column(name = "seat_number", nullable = false)
+    private Integer seatNumber;
 
-    private int price;
+    @Column(nullable = false)
+    private Integer price;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
+    @JsonBackReference
     private User user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "movie_id")
+    @JsonBackReference
     private Movie movie;
 
-    public Ticket(Long id, int seatNumber, int price) {
+    public Ticket(Long id, Integer seatNumber, Integer price) {
         this.id = id;
         this.seatNumber = seatNumber;
         this.price = price;

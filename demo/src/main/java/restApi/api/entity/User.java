@@ -1,6 +1,7 @@
 package restApi.api.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,6 +25,7 @@ public class User {
         private String role;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonIgnore
     private Set<Ticket> tickets = new HashSet<>();
 
     @ManyToMany
@@ -32,6 +34,7 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "movie_id")
     )
+    @JsonIgnore
     private Set<Movie> movies = new HashSet<>();
 
     public User(Long id, String email, String password, String role) {
