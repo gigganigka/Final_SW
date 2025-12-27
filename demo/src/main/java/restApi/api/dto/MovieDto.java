@@ -12,7 +12,7 @@ import lombok.Builder;
 public class MovieDto {
     private Long id;
 
-    private String dtoTitle;
+    private String title;
 
     private String genre;
 

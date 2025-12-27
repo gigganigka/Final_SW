@@ -6,13 +6,13 @@ import lombok.NoArgsConstructor;
 import lombok.Builder;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
 public class TicketDto {
     private Long id;
-
-    private int dtoSeatNumber;
-
-    private int price;
+    private Integer seatNumber;
+    private Integer price;
+    private Long userId;
+    private Long movieId;
 }
