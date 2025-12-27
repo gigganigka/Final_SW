@@ -26,12 +26,12 @@ public class MovieService {
                 .orElse(null);
     }
 
-    public void addMovie(MovieDto movieDto) {
+    public MovieDto addMovie(MovieDto movieDto) {
         Movie movie = movieMapper.toEntity(movieDto);
-        movieRepository.save(movie);
+        Movie savedMovie = movieRepository.save(movie);
+        return movieMapper.toDto(savedMovie);
     }
-
-    public void updateMovie(Long id, MovieDto movieDto) {
+    public MovieDto updateMovie(Long id, MovieDto movieDto) {
         Movie updateMovie = movieRepository.findById(id)
                 .orElse(null);
 
@@ -41,10 +41,15 @@ public class MovieService {
         updateMovie.setRating(movieDto.getRating());
         updateMovie.setDescription(movieDto.getDescription());
 
-        movieRepository.save(updateMovie);
+        Movie savedMovie = movieRepository.save(updateMovie);
+        return movieMapper.toDto(savedMovie);
     }
 
-    public void deleteMovie(Long id) {
-        movieRepository.deleteById(id);
+    public boolean deleteMovie(Long id) {
+        if (movieRepository.existsById(id)) {
+            movieRepository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 }

@@ -6,9 +6,6 @@ import restApi.api.repository.UserRepository;
 import restApi.api.mapper.UserMapper;
 import restApi.api.dto.UserDto;
 import restApi.api.entity.User;
-import restApi.api.entity.Movie;
-
-
 
 import java.util.List;
 
@@ -29,22 +26,31 @@ public class UserService {
                 .orElse(null);
     }
 
-    public void addUser(UserDto userDto) {
+    public UserDto addUser(UserDto userDto) {
         User user = userMapper.toEntity(userDto);
-        userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        return userMapper.toDto(savedUser);
     }
 
-    public void updateUser(Long id, UserDto userDto) {
-        User updateUser = userRepository.findById(id)
-                .orElse(null);
-        updateUser.setEmail(userDto.getEmail());
-        updateUser.setPassword(userDto.getPassword());
-        updateUser.setRole(userDto.getRole());
 
-        userRepository.save(updateUser);
+    public UserDto updateUser(Long id, UserDto userDto) {
+        User existingUser = userRepository.findById(id).orElse(null);
+        if (existingUser == null) return null;
+
+        existingUser.setEmail(userDto.getEmail());
+        existingUser.setPassword(userDto.getPassword());
+        existingUser.setRole(userDto.getRole());
+
+        User updatedUser = userRepository.save(existingUser);
+        return userMapper.toDto(updatedUser);
+    }
+    public boolean deleteUser(Long id) {
+        return userRepository.findById(id).map(user -> {
+            user.getMovies().clear();
+            user.getTickets().clear();
+            userRepository.delete(user);
+            return true;
+        }).orElse(false);
     }
 
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
-    }
 }

@@ -1,0 +1,27 @@
+version: '3.1'
+
+services:
+  project-spring:
+    image: 'moviedb/simple-spring-boot-project-cinema'
+    container_name: 'cinema-spring-project'
+    depends_on:
+      - cinema-spring-database
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://cinema-spring-database:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_SHOW_SQL=true
+    ports:
+      - 7007:8080
+
+  cinema-spring-database:
+    image: 'postgres'
+    container_name: 'cinema-spring-database'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+
+    ports:
+      - 2345:5432
